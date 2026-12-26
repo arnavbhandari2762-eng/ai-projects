@@ -4,10 +4,12 @@ on:
   push:
     paths:
       - 'epoch-study-assistant/**'
+      - 'resume-builder/**'
       - '.github/workflows/test.yml'
   pull_request:
     paths:
       - 'epoch-study-assistant/**'
+      - 'resume-builder/**'
       - '.github/workflows/test.yml'
   workflow_dispatch:
 
