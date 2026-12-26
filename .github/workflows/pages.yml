@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - 'epoch-study-assistant/**'
+      - 'resume-builder/**'
+      - 'site/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -32,10 +34,15 @@ jobs:
       - name: Set up Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload the Epoch folder
+      - name: Assemble project site
+        run: |
+          mkdir -p site
+          cp -R epoch-study-assistant resume-builder site/
+
+      - name: Upload the project site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: epoch-study-assistant
+          path: site
 
       - name: Deploy to GitHub Pages
         id: deployment

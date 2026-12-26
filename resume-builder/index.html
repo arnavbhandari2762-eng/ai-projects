@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f3fb">
+    <meta name="description" content="Build a polished, ATS-friendly resume. Your information stays on your device.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <title>Resume Studio — Your next chapter, beautifully told</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Resume Studio home">
+          <span class="brand-mark" aria-hidden="true">r.</span>
+          <span>resume<span class="brand-light">studio</span></span>
+        </a>
+        <div class="save-state" role="status" aria-live="polite">
+          <span class="save-dot"></span>
+          <span id="save-status">Saved on this device</span>
+        </div>
+        <div class="top-actions">
+          <button class="button button-quiet" id="import-button" type="button">Import</button>
+          <input id="import-file" class="visually-hidden" type="file" accept="application/json,.json">
+          <button class="button button-quiet" id="export-button" type="button">Export backup</button>
+          <button class="button button-primary" id="print-button" type="button">
+            <span aria-hidden="true">↗</span> Save as PDF
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="editor-column" aria-labelledby="editor-heading">
+          <div class="editor-heading">
+            <div class="eyebrow">YOUR CAREER, CLEARLY TOLD</div>
+            <h1 id="editor-heading">Make your next move.</h1>
+            <p>A good resume opens the door. Let’s make yours feel like you.</p>
+          </div>
+
+          <div class="privacy-note">
+            <span aria-hidden="true">✦</span>
+            <span><strong>Private by design.</strong> Your details stay in this browser.</span>
+          </div>
+
+          <form id="resume-form" autocomplete="on">
+            <section class="form-section" aria-labelledby="profile-heading">
+              <div class="section-title">
+                <span class="section-number">01</span>
+                <div><h2 id="profile-heading">The essentials</h2><p>Make it easy to reach you.</p></div>
+              </div>
+              <div class="field-grid">
+                <label class="field field-wide">Full name
+                  <input name="name" autocomplete="name" maxlength="90" placeholder="e.g. Jordan Rivera">
+                </label>
+                <label class="field field-wide">Professional headline
+                  <input name="title" maxlength="110" placeholder="e.g. Product designer">
+                </label>
+                <label class="field">Email
+                  <input name="email" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com">
+                </label>
+                <label class="field">Phone
+                  <input name="phone" type="tel" autocomplete="tel" maxlength="45" placeholder="+1 (555) 000-0000">
+                </label>
+                <label class="field">Location
+                  <input name="location" autocomplete="address-level2" maxlength="90" placeholder="City, Country">
+                </label>
+                <label class="field">LinkedIn or portfolio
+                  <input name="website" type="url" maxlength="180" placeholder="linkedin.com/in/you">
+                </label>
+                <label class="field field-wide">Professional summary
+                  <textarea name="summary" rows="4" maxlength="700" placeholder="A short, specific introduction to the value you bring."></textarea>
+                  <span class="field-hint">Aim for 2–4 sentences. Lead with your strengths.</span>
+                </label>
+              </div>
+            </section>
+
+            <section class="form-section" aria-labelledby="experience-heading">
+              <div class="section-title section-title-with-action">
+                <span class="section-number">02</span>
+                <div><h2 id="experience-heading">Experience</h2><p>Show the impact behind your work.</p></div>
+                <button class="button button-add" data-add="experience" type="button"><span aria-hidden="true">+</span> Add role</button>
+              </div>
+              <div id="experience-list" class="entry-list"></div>
+            </section>
+
+            <section class="form-section" aria-labelledby="education-heading">
+              <div class="section-title section-title-with-action">
+                <span class="section-number">03</span>
+                <div><h2 id="education-heading">Education</h2><p>Degrees, training, and learning.</p></div>
+                <button class="button button-add" data-add="education" type="button"><span aria-hidden="true">+</span> Add education</button>
+              </div>
+              <div id="education-list" class="entry-list"></div>
+            </section>
+
+            <section class="form-section" aria-labelledby="skills-heading">
+              <div class="section-title">
+                <span class="section-number">04</span>
+                <div><h2 id="skills-heading">Skills</h2><p>Make your strengths easy to scan.</p></div>
+              </div>
+              <label class="field">Skills, separated by commas
+                <textarea name="skills" rows="3" maxlength="700" placeholder="Research, Figma, prototyping, collaboration"></textarea>
+                <span class="field-hint">Put the most relevant skills first.</span>
+              </label>
+            </section>
+
+            <section class="form-section" aria-labelledby="projects-heading">
+              <div class="section-title section-title-with-action">
+                <span class="section-number">05</span>
+                <div><h2 id="projects-heading">Selected projects</h2><p>Make personal work count.</p></div>
+                <button class="button button-add" data-add="projects" type="button"><span aria-hidden="true">+</span> Add project</button>
+              </div>
+              <div id="projects-list" class="entry-list"></div>
+            </section>
+          </form>
+
+          <div class="editor-footer">
+            <button class="button button-quiet" id="sample-button" type="button">↻ Load sample content</button>
+            <button class="button button-danger" id="clear-button" type="button">Clear my resume</button>
+          </div>
+        </section>
+
+        <aside class="preview-column" aria-label="Live resume preview">
+          <div class="preview-toolbar">
+            <div class="preview-label"><span class="live-dot"></span><span>LIVE PREVIEW</span></div>
+            <label class="select-label" for="template-select">Layout
+              <select id="template-select" name="template">
+                <option value="modern">Modern</option>
+                <option value="classic">Classic</option>
+                <option value="compact">Compact</option>
+              </select>
+            </label>
+            <label class="color-label" for="accent-select">Accent
+              <input id="accent-select" type="color" value="#6453c8" aria-label="Resume accent color">
+            </label>
+          </div>
+          <div class="paper-wrap">
+            <article id="resume-preview" class="resume-page template-modern" aria-label="Resume preview" aria-live="polite"></article>
+          </div>
+          <p class="preview-footnote">Print-ready · ATS-friendly · Yours to keep</p>
+        </aside>
+      </main>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+  </body>
+</html>

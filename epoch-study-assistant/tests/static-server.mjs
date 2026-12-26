@@ -6,6 +6,7 @@ import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize, resolve, sep } from 'node:path';
 
 const ROOT = resolve(process.cwd());
+const RESUME_ROOT = resolve(ROOT, '../resume-builder');
 const HOST = process.env.HOST || '127.0.0.1';
 const PORT = Number(process.env.PORT || 4173);
 
@@ -32,12 +33,15 @@ const server = createServer(async (request, response) => {
   try {
     const url = new URL(request.url || '/', `http://${request.headers.host || 'localhost'}`);
     let pathname = decodeURIComponent(url.pathname);
+    const resumeRoute = pathname.startsWith('/__resume__/');
+    if (resumeRoute) pathname = pathname.slice('/__resume__'.length);
     if (pathname.endsWith('/')) pathname += 'index.html';
 
     const relativePath = pathname.replace(/^\/+/, '');
-    const filePath = normalize(join(ROOT, relativePath));
+    const servingRoot = resumeRoute ? RESUME_ROOT : ROOT;
+    const filePath = normalize(join(servingRoot, relativePath));
 
-    if (filePath !== ROOT && !filePath.startsWith(`${ROOT}${sep}`)) {
+    if (filePath !== servingRoot && !filePath.startsWith(`${servingRoot}${sep}`)) {
       response.writeHead(403, { 'content-type': 'text/plain; charset=utf-8' });
       response.end('Forbidden');
       return;
