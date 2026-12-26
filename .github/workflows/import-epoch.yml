@@ -28,10 +28,9 @@ jobs:
         run: |
           set -e
           unzip -q /tmp/epoch-upload.zip -d /tmp/epoch-import
-          cp -a /tmp/epoch-import/. .
-          git rm --quiet .github/workflows/import-epoch.yml
+          cp -a /tmp/epoch-import/epoch-study-assistant .
           git config user.name "Arnav Bhandari"
           git config user.email "arnavbhandari2762@gmail.com"
-          git add -A
+          git add epoch-study-assistant
           git commit -m "Add Epoch study assistant project" -m "Add the Epoch HTML/CSS/JS study app, browser tests, and docs in epoch-study-assistant. Keep the existing Folio PDF Q&A files." -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
           git push origin main
